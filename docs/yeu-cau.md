@@ -4,7 +4,7 @@ Mục mới nhất ở trên cùng. Cập nhật bằng skill `/cap-nhat-docs`.
 
 ## YC-13 · 2026-12-15 · Thanh tab gọn, lọc bảng kê theo tháng, KPI theo kỳ + cả năm, email một kỳ, chứng từ khách hàng lưu giữ, sơ đồ quy trình, Next.js
 - **Yêu cầu:** "phần thông tin công ty không cần thiết hiện ra ở đây, mục chứng từ thanh toán khi lọc từng tháng vẫn hiện hết không đúng tháng cần tìm, số liệu thể hiện kỳ gần nhất ví dụ tháng 11 và số liệu tổng của năm, phần gửi mail cho khách hàng, cho phép gửi 1 kỳ, nhắc nhở khách hàng có trách nhiệm lưu giữ chứng từ gốc (làm danh sách chứng từ khách hàng cần lưu trữ), phần quy trình có thể vẽ thành sơ đồ không (chốt 6 bước), triển khai làm giao diện web bằng nextjs hoàn chỉnh, đưa github, domain và host đang ở inet: fct.ketoan.net.vn"
-- **Trạng thái:** Xong phần HTML; Next.js xong bước 1 (vỏ Next), đã đưa GitHub, chưa lên host
+- **Trạng thái:** Xong phần HTML; Next.js xong bước 1 (vỏ Next), đã đưa GitHub, đã chạy trên VPS
 - **Phạm vi đã làm:**
   - Thanh tab khu làm việc: ẩn dòng thông tin công ty `#curCo` (MST, phương pháp, số biên lai…). Tên + MST vẫn có ở `#coNow` trên thanh doanh nghiệp. `#curCo` vẫn được cập nhật vì các kịch bản thử đọc nó.
   - Chứng từ thanh toán: bộ lọc mới `#fKy` (Tất cả các tháng / từng tháng có số biên lai / Chưa có ngày) lọc bảng `#rows`; trước đây ô `#delMonth` chỉ để chọn tháng cần xóa nên bảng không lọc. Chọn tháng ở `#fKy` hoặc `#delMonth` thì ô còn lại đi theo; dòng tổng ghi "(theo bộ lọc)".
@@ -19,7 +19,7 @@ Mục mới nhất ở trên cùng. Cập nhật bằng skill `/cap-nhat-docs`.
   - CSDL: hosting cPanel (người dùng chọn) thường chỉ có MySQL, nên `web/lib/db.mjs` chạy được cả PostgreSQL và MySQL/MariaDB.
   - Đóng gói `goi-cpanel.zip` + hướng dẫn `docs/trien-khai-cpanel.md`; GitHub Actions `.github/workflows/ban-web.yml`.
   - Đã đưa lên GitHub `phuongaztax/thuenhathau` (người dùng chọn **công khai**, 2026-12-15). Không có mật khẩu hay dữ liệu khách hàng trong kho; GitHub Actions build + kiểm thử MariaDB + đóng gói đạt.
-  - Chưa cài lên hosting iNet: cần người dùng thao tác trong cPanel (theo hướng dẫn). Cách xử lý thư mục `node_modules` của CloudLinux `[cần xác minh]`.
+  - Hosting iNet cPanel chỉ có Node 16 → người dùng chuyển sang VPS azvps (42.96.2.64). **Đã chạy 2026-12-15:** https://fct.ketoan.net.vn (Docker `fct-db`/`fct-web`/`fct-backup` ở `/opt/thuenhathau`, Caddy dùng chung `/opt/caddy`); đã tạo chủ sở hữu, chưa chuyển dữ liệu từ máy. Xem `docs/trien-khai-vps.md`.
   - Kiểm thử Next: API 17/17 trên PostgreSQL và trên MariaDB 10.11; e2e Edge đạt hết, số thuế khớp bản Claude.
 - **Kiểm thử:** `t13_kyky.js` (quản trị và nhân viên) đạt hết; bộ 17 kịch bản không lỗi JS; bảng tổng hợp kỳ khớp bản cũ.
 - **Tài liệu đã cập nhật:** `docs/yeu-cau.md`, `docs/nghiep-vu-thue-nha-thau.md` (mục 7), `docs/trien-khai-cpanel.md`, `docs/phan-quyen.md`, `CLAUDE.md`, `web/CLAUDE.md`, `server/CLAUDE.md`, `scripts/CLAUDE.md`

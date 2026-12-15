@@ -1,0 +1,66 @@
+# Phần mềm thuế nhà thầu trên VPS (thư mục /opt/thuenhathau): PostgreSQL riêng + web Next.js + sao lưu hằng ngày.
+# Mật khẩu CSDL ở /opt/thuenhathau/.env (cai-dat.sh tự sinh, chmod 600, không commit).
+# Web chỉ mở 127.0.0.1:8096 (không ra Internet) → Caddy dùng chung (/opt/caddy, network host, giữ 80/443) chuyển fct.ketoan.net.vn vào đây.
+# KHÔNG chạy "docker compose down -v" (xóa sạch dữ liệu).
+name: fct
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: fct-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fct
+      POSTGRES_DB: thuenhathau
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Thiếu POSTGRES_PASSWORD trong .env}
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - fct-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fct -d thuenhathau"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 200m
+
+  web:
+    image: thuenhathau-web:latest
+    container_name: fct-web
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://fct:${POSTGRES_PASSWORD}@db:5432/thuenhathau
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      TRUST_PROXY: "true"
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8096}:3000"
+    mem_limit: 300m
+
+  backup:
+    image: postgres:17-alpine
+    container_name: fct-backup
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PGHOST: db
+      PGUSER: fct
+      PGDATABASE: thuenhathau
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - ./backups:/backups
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          f=/backups/thuenhathau_$$(date +%Y%m%d-%H%M).dump
+          if pg_dump -Fc -f "$$f.tmp" && mv "$$f.tmp" "$$f"; then echo "$$(date) sao lưu xong $$f"; else echo "$$(date) LỖI sao lưu"; fi
+          find /backups -name 'thuenhathau_*.dump' -mtime +30 -delete
+          sleep 86400
+        done
+    mem_limit: 100m
+
+volumes:
+  fct-pgdata:
+    name: fct-pgdata
