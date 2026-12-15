@@ -1,0 +1,11 @@
+await W(4000);
+$('[data-goview=sao-luu]').click();await W(800);
+$('#bkFile').click();await W(1500);
+const f=window.__dl[0];ok('fileName',f&&f.filename);
+const j=f&&JSON.parse(typeof f.data==='string'?f.data:new TextDecoder().decode(f.data));
+ok('fileContents',j&&j.companies.map(c=>c.name+':'+c.rows.length));
+location.hash='tong-quan';await W(300);ok('reminderGoneAfterBackup',!vis($('#bkWarn .bkwarn')));
+const c0={...j.companies[0],name:'TÊN ĐÃ SỬA TỪ FILE'};
+const file=new File([JSON.stringify({companies:[c0]})],'x.json',{type:'application/json'});const dt=new DataTransfer();dt.items.add(file);const r=$('#restore');r.files=dt.files;r.dispatchEvent(new Event('change'));await W(3500);
+ok('fileImportApplied',S['companies/'+c0.id]?.name);
+ok('snapBeforeFileImport',snaps().filter(x=>/nhập file/.test(x.reason)).map(x=>x.name));

@@ -1,0 +1,11 @@
+await W(4000);
+ok('role',document.body.dataset.role);
+ok('tabs',$$('#vt button').filter(vis).map(b=>b.textContent));
+location.hash='doanh-nghiep';await W(400);
+ok('customers',$$('#coList tbody tr').length);
+ok('removedCols',!/Gói dịch vụ|Hạn sử dụng|Nhóm/.test($('#coList thead').innerText)&&!vis($('#gchips'))&&!vis($('#cfHan'))&&!vis($('.ctabs')));
+$('#cq').value='0100000002';$('#cq').dispatchEvent(new Event('input'));await W(200);
+ok('searchByMST',$$('#coList tbody tr').map(r=>r.innerText.includes('HAI')));
+$('#cq').value='';$('#cq').dispatchEvent(new Event('input'));await W(100);
+ok('firstSnaps',snaps().map(x=>x.reason+':'+x.co+':'+x.n));
+location.hash='tong-quan';await W(300);ok('backupReminderShown',vis($('#bkWarn .bkwarn')));

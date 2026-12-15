@@ -1,0 +1,17 @@
+{
+  "name": "thue-nha-thau-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Máy chủ đăng nhập + kho dữ liệu PostgreSQL cho phần mềm hỗ trợ khai thuế nhà thầu",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/app.mjs",
+    "tao-quan-tri": "node scripts/tao-quan-tri.mjs",
+    "nhap-du-lieu": "node scripts/nhap-du-lieu.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

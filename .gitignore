@@ -1,0 +1,39 @@
+# Dữ liệu thật của khách hàng
+samples/thuc-te/
+
+# Bản sao lưu cục bộ (bỏ dòng dưới nếu muốn commit)
+backups/*.html
+backups/*.json
+backups/*.dump
+
+# Mật khẩu cơ sở dữ liệu
+.env
+.env.*
+db/.env
+
+# Cấu hình Claude Code cá nhân
+.claude/settings.local.json
+
+# Hệ điều hành / trình soạn thảo
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.tmp
+
+# Kết quả chạy thử
+scripts/thu-nghiem/page_*.html
+scripts/thu-nghiem/out_*.txt
+scripts/thu-nghiem/prof_*/
+
+# Máy chủ
+server/node_modules/
+backups/postgres/
+
+# Bản web Next.js
+web/node_modules/
+web/.next/
+web/data/
+web/goi-cpanel/
+web/goi-cpanel.zip
+web/test/prof_*/

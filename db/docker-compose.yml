@@ -1,0 +1,75 @@
+# Phần mềm thuế nhà thầu: PostgreSQL + máy chủ web + sao lưu tự động
+# Mật khẩu CSDL lấy từ biến POSTGRES_PASSWORD: tạo file db/.env (không commit) có dòng
+#   POSTGRES_PASSWORD=...
+# rồi chạy trong thư mục db/:  docker compose up -d --build
+# KHÔNG chạy "docker compose down -v" (xóa sạch dữ liệu).
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: thuenhathau-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: phuong.aztax
+      POSTGRES_DB: thuenhathau
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Thiếu POSTGRES_PASSWORD - tạo file db/.env}
+      TZ: Asia/Ho_Chi_Minh
+      PGTZ: Asia/Ho_Chi_Minh
+    ports:
+      - "127.0.0.1:5436:5432"
+    volumes:
+      - thuenhathau-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U phuong.aztax -d thuenhathau"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: ../server
+    image: thuenhathau-app
+    container_name: thuenhathau-app
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGUSER: phuong.aztax
+      PGDATABASE: thuenhathau
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Thiếu POSTGRES_PASSWORD - tạo file db/.env}
+      # đặt true khi chạy sau HTTPS (tên miền thật)
+      COOKIE_SECURE: "false"
+      TRUST_PROXY: "false"
+    ports:
+      - "127.0.0.1:8095:8095"
+    volumes:
+      - ../phan-mem-ho-tro-khai-thue-nha-thau.html:/app/app.html:ro
+
+  # Sao lưu toàn bộ CSDL mỗi ngày vào backups/postgres/, giữ 30 ngày
+  backup:
+    image: postgres:17-alpine
+    container_name: thuenhathau-backup
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      PGHOST: postgres
+      PGUSER: phuong.aztax
+      PGDATABASE: thuenhathau
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Thiếu POSTGRES_PASSWORD - tạo file db/.env}
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - ../backups/postgres:/backups
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          f=/backups/thuenhathau_$$(date +%Y%m%d-%H%M).dump
+          if pg_dump -Fc -f "$$f.tmp" && mv "$$f.tmp" "$$f"; then echo "$$(date) sao lưu xong $$f"; else echo "$$(date) LỖI sao lưu"; rm -f "$$f.tmp"; fi
+          find /backups -name 'thuenhathau_*.dump' -mtime +30 -delete
+          sleep 86400
+        done
+
+volumes:
+  thuenhathau-pgdata:
+    name: thuenhathau-pgdata

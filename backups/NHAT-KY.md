@@ -1,0 +1,13 @@
+# Nhật ký sao lưu
+
+- 2026-12-15 00:22 — phan-mem-ho-tro-khai-thue-nha-thau_20261215-0022.html — trước khi thêm phân quyền, danh sách khách hàng, giao diện xanh
+- 20261215-1205: trước khi thêm màn Chọn công ty sau đăng nhập (YC-5)
+- 20261215-1314: trước khi gọn bảng danh sách công ty, gộp lịch nộp dưới tên (YC-6)
+- 20261215-1340: trước khi đổi trạng thái kỳ sang ngày nộp tờ khai/nộp thuế và tách biệt doanh nghiệp khi làm việc (YC-7)
+
+- 20261215-1503: trước YC-8 (menu Lưu trữ hồ sơ)
+- 20261215-1511: trước YC-9 (Quy trình + Văn bản luật ở Tổng quan)
+- 20261215-1607: trước YC-10 (nút Quy trình/Văn bản luật cạnh Danh sách, nhắc nhở khi vào công ty)
+- 20261215-1625: trước YC-11 (logo FCT, thanh menu cố định)
+- 20261215-1904: trước YC-12 (màn hình quản trị, duyệt, gửi mail, khóa kỳ, tệp văn bản)
+- 20261215-2102 · trước YC-13 (header gọn, lọc tháng, KPI kỳ gần nhất/năm, email 1 kỳ, sơ đồ quy trình)

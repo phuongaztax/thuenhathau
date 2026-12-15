@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đăng nhập – Phần mềm hỗ trợ khai thuế nhà thầu</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/chung.css">
+</head>
+<body>
+<div class="hero">
+  <form class="panel" id="f" autocomplete="on" novalidate>
+    <div class="brand"><img class="logo-img" src="/logo.png" alt="FCT · ketoan.net.vn" width="161" height="80"><div><h1 style="font-size:22px;margin:0">Đăng nhập</h1><small>Phần mềm hỗ trợ khai thuế nhà thầu</small></div></div>
+    <label for="u">Tên đăng nhập</label>
+    <input id="u" name="username" autocomplete="username" required autofocus>
+    <label for="p">Mật khẩu</label>
+    <input id="p" name="password" type="password" autocomplete="current-password" required>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:10px"><input type="checkbox" id="show" style="width:auto;min-height:0"> Hiện mật khẩu</label>
+    <button class="btn pri" id="b" type="submit">Đăng nhập</button>
+    <p class="msg" id="m" role="status" aria-live="polite"></p>
+    <p class="muted">Chưa có tài khoản hoặc quên mật khẩu: liên hệ quản trị viên để được cấp hoặc đặt lại.</p>
+  </form>
+</div>
+<script>
+{
+  try { sessionStorage.removeItem('tnt-co-picked'); } catch { }
+  const f = document.getElementById('f'), m = document.getElementById('m'), b = document.getElementById('b');
+  document.getElementById('show').addEventListener('change', e => { document.getElementById('p').type = e.target.checked ? 'text' : 'password'; });
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const username = f.username.value.trim(), password = f.password.value;
+    if (!username || !password) { m.className = 'msg err'; m.textContent = 'Nhập tên đăng nhập và mật khẩu'; return; }
+    b.disabled = true; m.className = 'msg'; m.textContent = 'Đang kiểm tra…';
+    try {
+      const r = await fetch('/api/login', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-TNT': '1' }, body: JSON.stringify({ username, password }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) { m.className = 'msg ok'; m.textContent = 'Đăng nhập thành công…'; location.href = '/'; return; }
+      m.className = 'msg err'; m.textContent = j.message || 'Không đăng nhập được';
+      f.password.value = ''; f.password.focus();
+    } catch { m.className = 'msg err'; m.textContent = 'Không kết nối được máy chủ'; }
+    b.disabled = false;
+  });
+}
+</script>
+</body>
+</html>

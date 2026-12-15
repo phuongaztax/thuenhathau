@@ -1,0 +1,14 @@
+const n0=JSON.stringify(S);
+await W(4000);
+ok('role',document.body.dataset.role);
+ok('reportVisible',vis($('#bc')));
+ok('report',txt('#bcBody').slice(0,260));
+ok('seesOtherCustomers',/HAI|CÔNG TY TNHH BA/.test(document.body.innerText));
+ok('tabsVisible',vis($('.vtabs')));
+ok('dropZoneVisible',vis($('#drop')));
+location.hash='doanh-nghiep';await W(300);ok('canOpenCustomerList',vis($('#ds')));
+ok('changedCloudData',JSON.stringify(S)!==n0);
+$('#bVbTop').click();await W(400);
+ok('khVbReadOnly',vis($('#vbList'))&&$$('#vbList tbody tr').length===9&&!vis($('#bVbAdd'))&&!$('#vbList button'));
+$('#otabs [data-ot="quy-trinh"]').click();await W(200);
+ok('khGenericFlow',/Quy trình chung/.test(txt('#flowKy')));

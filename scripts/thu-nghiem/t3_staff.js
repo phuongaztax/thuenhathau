@@ -1,0 +1,12 @@
+await W(4000);
+ok('role',document.body.dataset.role);
+location.hash='doanh-nghiep';await W(400);
+ok('visibleCustomers',$$('#coList tbody tr').map(r=>r.innerText.split('\n')[0]));
+ok('coSelOptions',$$('#coSel option').map(o=>o.textContent));
+ok('tabPhanQuyenVisible',vis($('[data-goview=tai-khoan]')));
+ok('addCustomerVisible',vis($('#bNewCo2')));
+ok('deleteDNExists',$$('[data-delco]').length,);
+$$('details.more').forEach(d=>d.open=true);await W(100);
+ok('deleteDNVisibleInMenu',$$('[data-delco]').some(vis));
+location.hash='tai-khoan';await W(400);ok('hashAfterOpeningPhanQuyen',location.hash);ok('accSectionVisible',vis($('#acc')));
+ok('snapsOnlyForAssigned',[...new Set(snaps().map(x=>x.co))]);

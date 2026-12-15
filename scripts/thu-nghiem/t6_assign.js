@@ -1,0 +1,18 @@
+await W(4000);
+$('[data-goview=tai-khoan]').click();await W(1000);
+ok('pendingRequest',txt('#reqList').slice(0,60));
+$('[data-addm="u_new"][data-r="kh"]').click();await W(1500);
+ok('memberCreated',S['members/u_new']&&S['members/u_new'].role);
+ok('requestRemoved',!S['requests/u_new']);
+const cb=$$('[data-mco="u_new"]').find(i=>i.value==='c3');cb.checked=true;cb.dispatchEvent(new Event('change',{bubbles:true}));await W(1500);
+ok('reportPublishedForNewCustomer',(S['reports/u_new']?.cos||[]).map(c=>c.name));
+let st=$('[data-mrole="u_staff"]');st.value='kh';st.dispatchEvent(new Event('change',{bubbles:true}));await W(1500);
+ok('staffToKh_reportCreated',(S['reports/u_staff']?.cos||[]).map(c=>c.name));
+st=$('[data-mrole="u_staff"]');st.value='staff';st.dispatchEvent(new Event('change',{bubbles:true}));await W(1500);
+ok('backToStaff_reportDeleted',!S['reports/u_staff']);
+$('[data-rmm="u_new"]').click();await W(1500);
+ok('memberRemoved',!S['members/u_new']&&!S['reports/u_new']);
+$('#coSel').value='c1';$('#coSel').dispatchEvent(new Event('change'));await W(200);
+location.hash='bien-lai';await W(200);
+const amt=$('#rows input[data-f="amount"]');amt.value='12000000';amt.dispatchEvent(new Event('change',{bubbles:true}));await W(3500);
+ok('customerReportAutoUpdatedAfterEdit',S['reports/u_kh']?.cos?.[0]?.per?.[0]?.A);

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đổi mật khẩu – Phần mềm hỗ trợ khai thuế nhà thầu</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/chung.css">
+</head>
+<body>
+<div class="hero">
+  <form class="panel" id="f" novalidate>
+    <div class="brand"><img class="logo-img" src="/logo.png" alt="FCT · ketoan.net.vn" width="161" height="80"><div><h1 style="font-size:22px;margin:0">Đổi mật khẩu</h1><small id="who">Phần mềm hỗ trợ khai thuế nhà thầu</small></div></div>
+    <p class="muted" id="note" hidden>Đây là lần đăng nhập đầu tiên hoặc mật khẩu vừa được đặt lại. Hãy đặt mật khẩu riêng của bạn.</p>
+    <input type="text" name="username" autocomplete="username" hidden id="un">
+    <label for="o">Mật khẩu hiện tại</label>
+    <input id="o" type="password" autocomplete="current-password" required>
+    <label for="n1">Mật khẩu mới</label>
+    <input id="n1" type="password" autocomplete="new-password" required aria-describedby="rule">
+    <p class="muted" id="rule" style="margin:6px 0 0">Ít nhất 8 ký tự, có cả chữ và số.</p>
+    <label for="n2">Nhập lại mật khẩu mới</label>
+    <input id="n2" type="password" autocomplete="new-password" required>
+    <button class="btn pri" id="b" type="submit">Lưu mật khẩu mới</button>
+    <p class="msg" id="m" role="status" aria-live="polite"></p>
+    <p class="muted"><a href="/" id="back">Quay lại phần mềm</a> · <a href="#" id="out">Đăng xuất</a></p>
+  </form>
+</div>
+<script>
+{
+  const $ = s => document.querySelector(s), m = $('#m');
+  const post = (u, d) => fetch(u, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-TNT': '1' }, body: JSON.stringify(d) });
+  fetch('/api/me', { credentials: 'same-origin' }).then(async r => {
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) location.href = '/dang-nhap';
+    if (j.error === 'must_change') { $('#note').hidden = false; $('#back').hidden = true; }
+    else if (j.username) { $('#who').textContent = (j.name || j.username) + ' (' + j.username + ')'; $('#un').value = j.username; }
+  });
+  $('#out').addEventListener('click', async e => { e.preventDefault(); await post('/api/logout', {}); location.href = '/dang-nhap'; });
+  $('#f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const old = $('#o').value, password = $('#n1').value;
+    if (password !== $('#n2').value) { m.className = 'msg err'; m.textContent = 'Hai lần nhập mật khẩu mới không khớp'; return; }
+    $('#b').disabled = true; m.className = 'msg'; m.textContent = 'Đang lưu…';
+    try {
+      const r = await post('/api/doi-mat-khau', { old, password });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) { m.className = 'msg ok'; m.textContent = 'Đã đổi mật khẩu. Các phiên đăng nhập khác đã bị đăng xuất.'; setTimeout(() => location.href = '/', 1200); return; }
+      m.className = 'msg err'; m.textContent = j.message || 'Không đổi được mật khẩu';
+    } catch { m.className = 'msg err'; m.textContent = 'Không kết nối được máy chủ'; }
+    $('#b').disabled = false;
+  });
+}
+</script>
+</body>
+</html>
