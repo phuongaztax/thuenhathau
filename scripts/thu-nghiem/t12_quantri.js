@@ -40,8 +40,8 @@ if(AD){window.prompt=()=>'Sửa số liệu tháng';$('#bAdmTop').click();await 
  window.prompt=()=>'';$('#admLocked [data-lkact="mo"]').click();await W(2800);ok('unlocked2',!coDoc().lock[K])}
 else{row0().querySelector('[data-lkact="rut"]').click();await W(300);ok('withdrawn',!!row0().querySelector('[data-lkact="cho"]')&&!/Chờ duyệt/.test(row0().innerText));ok('staffNoKhoa',!row0().querySelector('[data-lkact="khoa"]'))}
 /* email */
-location.hash='bao-cao';await W(400);ok('mailBtn',vis($('#bcMail')));
-$('#bcMail').click();await W(800);const mf=$('#mForm');
+location.hash='tong-quan';await W(400);ok('mailBtn',vis($('#tqMail')));
+$('#tqMail').click();await W(800);const mf=$('#mForm');
 ok('mailOpen',$('#ovMail').classList.contains('on')&&mf.elements.rep.checked&&mf.elements.body.value.includes(coName())&&/Tổng thuế nộp thay/.test(mf.elements.body.value));
 mf.elements.to.value='ketoan@example.com';$('#mGmail').click();await W(300);
 ok('gmail',HREF.length===1&&HREF[0].startsWith('https://mail.google.com/mail/?view=cm')&&HREF[0].includes('ketoan%40example.com'));

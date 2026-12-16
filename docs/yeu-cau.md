@@ -2,6 +2,31 @@
 
 Mục mới nhất ở trên cùng. Cập nhật bằng skill `/cap-nhat-docs`.
 
+## YC-16 · 2026-12-16 · Hạch toán nộp thuế tiền mặt/tiền gửi, TK chi phí, bỏ cột Hồ sơ
+- **Yêu cầu:** "thêm hạch toán nộp thuế bằng tiền mặt hoặc tiền gửi ngân hàng (có thể tick chọn để định khoản đúng), để hạch toán được chuẩn, phần thiết lập ban đầu cho chọn tài khoản chi phí hạch toán, bảng tổng hợp khai theo kỳ xóa cột hồ sơ hiện nhắc nhở khách hàng thôi ko phải trách nhiệm của app với theo dõi"
+- **Trạng thái:** Xong
+- **Phạm vi đã làm:**
+  - Thiết lập ban đầu có nhóm **Hạch toán**: tài khoản chi phí quảng cáo (`tkcp`, gợi ý 6418/6428/6421/6422/641/642, chỉ nhận số) và "Nộp thuế nhà thầu bằng" tiền gửi 1121 / tiền mặt 1111 (`tknop`).
+  - Bảng Hạch toán gợi ý: dùng `tkcp` cho bút toán chi phí; có nút chọn Tiền mặt (1111) / Tiền gửi ngân hàng (1121) cho từng kỳ (`nopTk[kỳ]`), áp vào bút toán nộp thuế GTGT và TNDN nộp thay. Kỳ đã khóa hoặc chờ duyệt thì khóa nút chọn. Bút toán thanh toán cho Meta vẫn Có 112.
+  - Bỏ cột Hồ sơ ở bảng tổng hợp kỳ, ở danh sách khách hàng và ở báo cáo khách hàng; bỏ nhắc "bộ hồ sơ lưu còn thiếu"; thay bằng dòng nhắc khách hàng tự lưu chứng từ gốc. Bước 6 của quy trình thành "Nhắc khách hàng lưu chứng từ", nút mở Hướng dẫn › Bộ hồ sơ lưu trữ. Màn `luu-tru` không còn lối vào (mã và dữ liệu `docs` cũ giữ nguyên).
+- **Chưa làm / giới hạn:** chọn tài khoản chỉ ảnh hưởng bảng gợi ý, chưa xuất file bút toán sang phần mềm kế toán.
+- **Tài liệu đã cập nhật:** docs/yeu-cau.md, docs/cau-truc-du-lieu.md, docs/nghiep-vu-thue-nha-thau.md (rà soát hạch toán), CLAUDE.md, scripts/CLAUDE.md
+
+## YC-15 · 2026-12-16 · Gọn menu, bộ hồ sơ vào Hướng dẫn, ngày dd/mm/yyyy, nhắc nộp
+- **Yêu cầu:** "về phần bộ hồ sơ lưu trữ đưa vào mục hướng dẫn, bỏ menu lưu trữ hồ sơ, nhắc lại trong mail khi gửi cho khách, phần tổng quan và báo cáo khách hàng đang trùng nhau (bỏ báo cáo khách hàng), chỉnh định dạng ngày/tháng/năm (dd/mm/yyyy), nếu tôi liên kết với google drive để máy tự sao lưu định kỳ được không hoặc sẽ nhận được nhắc nhở qua 1 công cụ nào trên màn hình điện thoại, máy tính ngày 01 đến ngày 20 phải nộp báo cáo thuế nhà thầu, nếu báo cáo đã nộp thì nhắc nộp thuế, email cho khách hàng mỗi ngày nếu chưa đóng thuế nhà thầu"
+- **Trạng thái:** Đang làm (phần giao diện xong; sao lưu Google Drive và nhắc nhở chờ người dùng chọn kênh)
+- **Phạm vi đã làm:**
+  - Hướng dẫn có thẻ mới "Bộ hồ sơ lưu trữ" (`g5`): danh sách giấy tờ, gợi ý `DOCH`, cách đặt tên file, chứng từ khách hàng phải lưu (`KHDOC`/`KHLUU`). Thẻ này cũng nằm trong menu Hướng dẫn.
+  - Bỏ hai tab "Lưu trữ hồ sơ" và "Báo cáo khách hàng" khỏi thanh tab. Màn `luu-tru` vẫn mở được từ ô Hồ sơ của bảng tổng hợp và từ bước 6 của quy trình. Màn `bao-cao` vẫn là màn chính của khách hàng (kh).
+  - Tổng quan có nút "✉ Gửi email cho khách hàng" (`#tqMail` → `openMail`). Email vẫn mặc định kèm danh sách chứng từ khách hàng phải lưu.
+  - Ẩn khung "Tên doanh nghiệp / Mã số thuế / Phương pháp tính thuế GTGT" cạnh vùng thả biên lai (`.co` có `hidden`, vùng thả biên lai chiếm cả hàng). Các thông tin này vẫn sửa trong hộp Thông tin doanh nghiệp.
+  - Ô ngày hiện và nhập theo dạng dd/mm/yyyy: mỗi `input[type=date]` có thêm ô chữ `.dtx` (bọc trong `.dpk`) và nút 📅 để mở lịch. `isoDmy` đọc được d/m/yyyy, d-m-yyyy và ddmmyyyy. Dữ liệu bên trong vẫn lưu dạng yyyy-mm-dd như cũ, không cần chuyển đổi dữ liệu.
+- **Chưa làm / giới hạn:**
+  - Tự sao lưu lên Google Drive (rclone trên VPS) cần người dùng cấp quyền Google một lần.
+  - Nhắc nhở trên điện thoại/máy tính: từ ngày 01 đến 20 nhắc nộp tờ khai, đã nộp thì nhắc nộp thuế.
+  - Gửi email hằng ngày cho khách chưa nộp thuế cần tài khoản SMTP và tác vụ chạy theo lịch trên máy chủ.
+- **Tài liệu đã cập nhật:** docs/yeu-cau.md, CLAUDE.md, scripts/CLAUDE.md
+
 ## YC-14 · 2026-12-16 · Tài khoản xem báo cáo cho khách hàng theo MST
 - **Yêu cầu:** "tạo tài khoản xem cho khách đăng nhập là mã số thuế công ty (pass : report@ + mã số thuế)"
 - **Trạng thái:** Xong (bản web VPS)

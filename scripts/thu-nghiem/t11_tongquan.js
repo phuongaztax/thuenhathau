@@ -14,7 +14,7 @@ ok('flowKy',/Đang theo dõi|Chưa có kỳ/.test(txt('#flowKy')));
 $('#otabs [data-ot="luu-y"]').click();await W(200);
 ok('luuYTab',vis($('[data-otp="luu-y"]'))&&/13194/.test(txt('[data-otp="luu-y"]')));
 $$('#flow [data-goflow]')[5].click();await W(300);
-ok('flowGo',location.hash==='#luu-tru'&&!$('#ovRef').classList.contains('on'));
+ok('flowGo',!$('#ovRef').classList.contains('on')&&$('#ov').classList.contains('on')&&/Bộ hồ sơ/.test(txt('#gBody')));$('#gClose').click();await W(200);
 $('#bVbTop').click();await W(600);
 ok('vbOpen',$('#ovRef').classList.contains('on')&&vis($('#vbList'))&&txt('#rTitle')==='Văn bản luật');
 ok('vbBase',$$('#vbList tbody tr').length>=9&&/13194\/TCS2-QLDN2/.test(txt('#vbList')));

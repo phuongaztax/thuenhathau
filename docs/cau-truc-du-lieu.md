@@ -17,7 +17,10 @@ loaiHinh, goi, hanSD (yyyy-mm-dd), nhom,                        // quản lý kh
 cfg: { base, vm, v, t, ky, fx, m2 },                              // cấu hình tính thuế
 rows: Row[], sel, cleared, st: { [kỳ]: 'chua' | 'tk' | 'nt' | 'xong' }, docs: {},
 nop: { [kỳ]: { tk: bool, tkD: 'yyyy-mm-dd'|'', nt: bool, ntD: 'yyyy-mm-dd'|'' } }   // từ YC-7
+tkcp, tknop ('1121' | '1111'), nopTk: { [kỳ]: '1111' | '1121' }   // hạch toán (YC-16)
 ```
+
+**Hạch toán (YC-16):** `tkcp` = tài khoản chi phí quảng cáo (trống → 6418/6428); `tknop` = nộp thuế mặc định bằng tiền gửi 1121 hoặc tiền mặt 1111 (trống → 1121); `nopTk[kỳ]` = lựa chọn riêng từng kỳ ở bảng Hạch toán gợi ý (kỳ đã khóa / chờ duyệt không đổi được). Doanh nghiệp cũ không có các trường này thì dùng giá trị mặc định, không cần chuyển đổi dữ liệu. `docs` (đánh dấu hồ sơ lưu từng kỳ) từ YC-16 không còn giao diện nhập nhưng vẫn giữ nguyên dữ liệu cũ.
 
 **Khóa kỳ (YC-12):** `lock[kỳ] = { st, by, at, okBy?, okAt?, note }`. Kỳ là khóa của `keyOf` (`yyyy-mm` hoặc `yyyy-mm-dd`).
 - `st` = `cho` (nhân viên gửi duyệt), `khoa` (quản trị đã duyệt / khóa), `tra` (quản trị trả lại, `note` = lý do). Mở khóa hoặc rút lại thì xóa mục.

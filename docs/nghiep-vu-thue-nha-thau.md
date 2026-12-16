@@ -46,6 +46,12 @@ Làm tròn từng dòng bằng `Math.round`, sau đó cộng theo kỳ (`groups`
 
 Chỉ là gợi ý. Dịch vụ dùng cho hoạt động không chịu GTGT: thuế GTGT nộp thay tính vào chi phí thay vì khấu trừ.
 
+Bộ bút toán trong `renderDecl` (YC-16):
+- TK chi phí: `C.tkcp` (trống → `6418/6428`). TT200: 641/642 có TK cấp 2 (6418, 6428 = chi phí bằng tiền khác). TT133: chỉ có 642, cấp 2 là 6421 (bán hàng), 6422 (QLDN). TT99/2025/TT-BTC (thay TT200 từ 01/01/2026): TK 641/642 `[cần xác minh: còn quy định TK cấp 2 6418/6428 hay để doanh nghiệp tự mở chi tiết]`.
+- Nộp tiền thuế GTGT/TNDN nộp thay: Nợ 3331, 3338 / Có 1111 (tiền mặt VND) hoặc 1121 (tiền gửi VND) — thuế nộp NSNN bằng đồng Việt Nam nên không dùng 1112/1122. Chọn theo từng kỳ (`C.nopTk[kỳ]`, mặc định `C.tknop`, rồi 1121).
+- TNDN nộp thay (giá net) tính vào chi phí; được trừ khi tính TNDN nếu hợp đồng/điều khoản thỏa thuận doanh nghiệp VN nộp thay (TT96/2015 Điều 4 khoản 2.30) `[cần xác minh]`.
+- Doanh nghiệp nộp GTGT theo phương pháp trực tiếp (`C.pp==='tt'`) hoặc dịch vụ dùng cho hoạt động không chịu GTGT: không có 1331; GTGT nộp thay ghi Nợ TK chi phí / Có 3331.
+
 ## 7. Chứng từ khách hàng tự lưu giữ (`KHDOC`, `KHLUU`)
 
 Đưa vào email báo cáo và báo cáo khách hàng để nhắc trách nhiệm lưu bản gốc:

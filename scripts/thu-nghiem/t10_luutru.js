@@ -1,8 +1,7 @@
 await W(4000);
-/* menu Lưu trữ hồ sơ: tổng quan các kỳ, gợi ý từng giấy tờ, thư mục gợi ý, đánh dấu cập nhật */
-const tab=$$('#vt button').find(b=>b.dataset.view==='luu-tru');
-ok('tabExists',!!tab&&vis(tab));
-tab.click();await W(400);
+/* màn Lưu trữ hồ sơ (từ YC-15 không còn ở menu, mở từ ô Hồ sơ ở Tổng quan): tổng quan các kỳ, gợi ý từng giấy tờ, đánh dấu cập nhật */
+ok('tabRemoved',!$$('#vt button').some(b=>b.dataset.view==='luu-tru'));
+location.hash='tong-quan';await W(400);const hs=$('#sum [data-docs]');ok('openFromSum',!!hs);hs.click();await W(400);
 ok('viewShown',location.hash==='#luu-tru'&&vis($('#arc'))&&vis($('#docs')));
 const rows=()=>$$('#arc tbody tr');
 ok('arcRows',rows().length);

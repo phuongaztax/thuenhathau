@@ -12,3 +12,6 @@
 - 20261215-1904: trước YC-12 (màn hình quản trị, duyệt, gửi mail, khóa kỳ, tệp văn bản)
 - 20261215-2102 · trước YC-13 (header gọn, lọc tháng, KPI kỳ gần nhất/năm, email 1 kỳ, sơ đồ quy trình)
 - 20261216-1205 · trước YC-14 (tự đăng báo cáo cho tài khoản khách hàng chưa có)
+- 20261216-1310 · trước YC-15 (bỏ menu Lưu trữ / Báo cáo KH, hồ sơ vào Hướng dẫn, ngày dd/mm/yyyy)
+- 20261216-1326: trước khi ẩn khung thông tin DN ở màn nhập biên lai (YC-15)
+- 20261216-1345: trước YC-16 (hạch toán tiền mặt/tiền gửi, TK chi phí, bỏ cột Hồ sơ)

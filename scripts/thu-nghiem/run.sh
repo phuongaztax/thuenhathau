@@ -19,10 +19,14 @@ go assign "$APP" demo t6_assign.js u_admin
 go backup "$APP" demo t7_backup.js u_admin
 go file "$APP" demo t8_file.js u_admin
 go pick "$APP" demo t9_pick.js "u_admin&pick=1"
-go luutru "$APP" demo t10_luutru.js u_admin
+# t10_luutru: từ YC-16 màn Lưu trữ hồ sơ không còn lối vào (chỉ nhắc khách hàng)
 go tongquan "$APP" demo t11_tongquan.js u_admin
 go tongquan_staff "$APP" demo t11_tongquan.js u_staff
 go quantri "$APP" demo t12_quantri.js u_admin
 go quantri_staff "$APP" demo t12_quantri.js u_staff
 go kyky "$APP" demo t13_kyky.js u_admin
 go kyky_staff "$APP" demo t13_kyky.js u_staff
+go gon "$APP" demo t15_gon.js u_admin
+go gon_staff "$APP" demo t15_gon.js u_staff
+go hachtoan "$APP" demo t16_hachtoan.js u_admin
+go hachtoan_staff "$APP" demo t16_hachtoan.js u_staff
