@@ -8,12 +8,14 @@ ok('nhacLuu',vis($('#sumLuu'))&&/không theo dõi/.test(txt('#sumLuu')));
 /* Thiết lập ban đầu: chọn TK chi phí + mặc định tiền mặt */
 location.hash='ho-so';await W(500);
 const cid=$('#coSel').value;$('#pfList [data-pfedit="'+cid+'"]')?.click();await W(300);
-const f=$('#pf');ok('suaDungCty',/Đang sửa/.test(txt('#pfMode'))&&f.elements.mst.value===($('#coSel').selectedOptions[0].textContent.split('· ')[1]||'').trim());ok('coTruongTk',!!f.elements.tkcp&&!!f.elements.tknop&&vis(f.elements.tkcp));
-f.elements.tkcp.value='64x';$('#pfSave').click();await W(400);
-ok('tuChoiTkSai',!$('#pfErr').hidden&&/Tài khoản chi phí/.test(txt('#pfErr')));
-f.elements.tkcp.value='6422';f.elements.tknop.value='1111';$('#pfSave').click();await W(800);
-/* Kê khai & hạch toán */
+const f=$('#pf');ok('suaDungCty',/Đang sửa/.test(txt('#pfMode'))&&f.elements.mst.value===($('#coSel').selectedOptions[0].textContent.split('· ')[1]||'').trim());ok('thietLapKhongConTk',!f.elements.tkcp&&!f.elements.tknop);
+/* YC-26: Kê khai & hạch toán: chọn TK chi phí + tiền mặt/chuyển khoản */
 location.hash='to-khai';await W(600);
+const setTk=async v=>{const i=$('#decl input[name=tkcp]');i.value=v;i.dispatchEvent(new Event('change',{bubbles:true}));await W(500)};
+ok('coOTkCp',vis($('#decl input[name=tkcp]')));
+await setTk('64x');ok('tuChoiTkSai',/chỉ gồm số/.test(txt('#toast'))&&$('#decl input[name=tkcp]').value!=='64x');
+await setTk('6422');
+if(!$('#nopTk input[value="1111"]').disabled){const r=$('#nopTk input[value="1111"]');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));await W(500)}
 const r1=hach();
 ok('tkChiPhi',r1.some(r=>r[2]==='6422')&&!r1.some(r=>/6418/.test(r[2])));
 ok('macDinhTienMat',nopRows().length===2&&nopRows().every(r=>r[3]==='1111')&&$('#nopTk input[value="1111"]').checked);
@@ -23,7 +25,7 @@ if(!lk){const r=$('#nopTk input[value="1121"]');r.checked=true;r.dispatchEvent(n
  ok('tickTienGui',nopRows().every(r=>r[3]==='1121')&&$('#nopTk input[value="1121"]').checked);
  /* kỳ khác vẫn theo mặc định */
  const o2=[...$('#selKy').options].find(o=>o.value!==ky);
- if(o2){$('#selKy').value=o2.value;$('#selKy').dispatchEvent(new Event('change'));await W(400);ok('kyKhacMacDinh',nopRows().every(r=>r[3]==='1111')||$('#nopTk input').disabled)}else ok('kyKhacMacDinh','n/a');
+ if(o2){$('#selKy').value=o2.value;$('#selKy').dispatchEvent(new Event('change'));await W(400);ok('kyKhacMacDinh',nopRows().every(r=>r[3]==='1121')||$('#nopTk input').disabled)}else ok('kyKhacMacDinh','n/a');
  $('#selKy').value=ky;$('#selKy').dispatchEvent(new Event('change'));await W(400);
  ok('giuSauDoiKy',nopRows().every(r=>r[3]==='1121'));
 }else ok('tickTienGui','khoa');

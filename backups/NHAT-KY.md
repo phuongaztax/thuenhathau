@@ -20,3 +20,8 @@
 - 20261216-2230: trước YC-19 (Drive theo MST, đồng bộ form Thiết lập, đầu trang, cuộn bảng kê, Excel hạch toán)
 - 20261216-2247: trước YC-20 (email Google phân quyền Drive, ẩn nút Drive ở màn chọn công ty)
 - 20261216-2300: trước YC-21 (link thư mục Drive theo tháng)
+- 20261216-2314: trước YC-22 (lấy hóa đơn từ Google Drive)
+- 20261216-2318: bản có YC-22 (lấy hóa đơn từ Drive) trước khi hủy toàn bộ chức năng Google Drive
+- 20261216-2334: trước YC-24 (Excel bảng kê theo bộ lọc, đối chiếu HTKK)
+- 2026-12-16 23:53 · phan-mem-ho-tro-khai-thue-nha-thau_20261216-2353k.html · trước YC-25 (HTKK bỏ ẩn dòng, nút Lưu Excel tờ khai)
+- 2026-12-17 00:25 · trước YC-26 (menu, KPI, hạch toán, phân quyền, quy trình)

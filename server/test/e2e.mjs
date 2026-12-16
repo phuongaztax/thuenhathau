@@ -49,9 +49,9 @@ const until = async (expr, ms = 30000) => { const end = Date.now() + ms; while (
 const login = async (u) => {
   await go(BASE + '/dang-nhap');
   await ev(`document.getElementById('u').value=${JSON.stringify(u)};document.getElementById('p').value='Thu123456';document.getElementById('f').requestSubmit();`);
-  return until(`location.pathname==='/' && document.getElementById('tntBar')`);
+  return until(`location.pathname==='/' && document.querySelector('#whoAct button')`);
 };
-const logout = async () => { await ev(`[...document.querySelectorAll('#tntBar button')].find(b=>b.textContent==='Đăng xuất').click()`); return until(`location.pathname==='/dang-nhap'`); };
+const logout = async () => { await ev(`[...document.querySelectorAll('#whoAct button')].find(b=>b.textContent==='Đăng xuất').click()`); return until(`location.pathname==='/dang-nhap'`); };
 
 try {
   // trang đăng nhập + sai mật khẩu
@@ -73,7 +73,7 @@ try {
   for (const id of Object.keys(base)) ok('soThueKhopBanClaude_' + id, JSON.stringify(data?.[id]) === JSON.stringify(base[id]), JSON.stringify(data?.[id])?.slice(0, 300));
   ok('trangThaiCu_hienDaNopToKhai', await ev(`return [...document.querySelectorAll('#sum .stx input[data-f=tk]')].every(i=>i.checked) && [...document.querySelectorAll('#sum .stx input[data-f=nt]')].every(i=>!i.checked)`));
   ok('quanTri_vaiTro', await ev(`return document.body.dataset.role`) === 'admin');
-  ok('quanTri_coNutTaiKhoan', await until(`[...document.querySelectorAll('#tntBar button')].some(b=>b.textContent==='Tài khoản')`, 5000));
+  ok('quanTri_coNutTaiKhoan', await until(`(document.getElementById('bAccTop')||{}).offsetParent`, 5000));
   await sleep(4000);
   ok('moAppKhongDoiDuLieu', (await coSnap()) === before);
   const sn = (await db.query(`SELECT count(*)::int n FROM docs WHERE parent='snaps'`)).rows[0].n;
@@ -82,7 +82,7 @@ try {
   await go(BASE + '/tai-khoan');
   ok('trangTaiKhoan_lietKe3', await until(`document.querySelectorAll('#t tbody tr').length===3`, 8000));
   await go(BASE + '/');
-  await until(`document.getElementById('tntBar')`);
+  await until(`document.querySelector('#whoAct button')`);
   ok('quanTri_dangXuat', await logout());
   ok('dangXuat_khongVaoLaiDuoc', (await (async () => { await go(BASE + '/'); return ev(`return location.pathname`); })()) === '/dang-nhap');
 
@@ -93,10 +93,10 @@ try {
   ok('nhanVien_chiThay1KH', await until(`document.querySelectorAll('#coSel option').length===1 && document.querySelector('#coSel').value==='t0k1h5oj' && /Đã lưu lên mây/.test(document.getElementById('cloud').textContent)`, 40000),
     await ev(`return [...document.querySelectorAll('#coSel option')].map(o=>o.value).join(',')+' | '+document.getElementById('cloud').textContent`));
   ok('nhanVien_mayKhongConDuLieuNguoiTruoc', await ev(`return !(localStorage.getItem('meta-fct-multi-v1')||'').includes('103bwjk8')`));
-  ok('nhanVien_khongCoNutTaiKhoan', await ev(`return ![...document.querySelectorAll('#tntBar button')].some(b=>b.textContent==='Tài khoản')`));
+  ok('nhanVien_khongCoNutTaiKhoan', await ev(`return !(document.getElementById('bAccTop')||{}).offsetParent`));
   ok('nhanVien_APIchan_KHkhac', await ev(`const r=await fetch('/api/db',{method:'POST',headers:{'Content-Type':'application/json','X-TNT':'1'},body:JSON.stringify({op:'get',path:'companies/103bwjk8'})});return r.status`) === 403);
   ok('nhanVien_khongVaoTrangTaiKhoan', (await (async () => { await go(BASE + '/tai-khoan'); return ev(`return location.pathname`); })()) === '/');
-  await until(`document.getElementById('tntBar')`);
+  await until(`document.querySelector('#whoAct button')`);
   ok('nhanVien_dangXuat', await logout());
 
   // khách hàng

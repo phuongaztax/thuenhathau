@@ -34,5 +34,7 @@ go kps "$APP" demo t18_kps.js u_admin
 go kps_staff "$APP" demo t18_kps.js u_staff
 go drive "$APP" demo t19_drive.js u_admin
 go drive_staff "$APP" demo t19_drive.js u_staff
-go drivethang "$APP" demo t21_drivethang.js u_admin
-go drivethang_staff "$APP" demo t21_drivethang.js u_staff
+go xuat "$APP" demo t24_xuat.js u_admin
+go xuat_staff "$APP" demo t24_xuat.js u_staff
+go menu "$APP" demo t26_menu.js u_admin
+go menu_staff "$APP" demo t26_menu.js u_staff

@@ -98,6 +98,15 @@
     location.href = '/dang-nhap';
   }
   function bar() {
+    /* YC-26: nút Đổi mật khẩu / Đăng xuất nằm cạnh tên trên thanh menu (#whoAct); không còn thanh góc dưới */
+    var slot = document.getElementById('whoAct');
+    if (slot) {
+      [['Đổi mật khẩu', function () { location.href = '/doi-mat-khau'; }], ['Đăng xuất', logout]].forEach(function (a) {
+        var x = document.createElement('button'); x.type = 'button'; x.textContent = a[0];
+        x.addEventListener('click', function () { a[1](x); }); slot.appendChild(x);
+      });
+      return;
+    }
     var b = document.createElement('div');
     b.id = 'tntBar';
     b.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:9999;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 8px;border-radius:12px;background:var(--card,#fff);box-shadow:0 4px 18px rgba(10,42,107,.18);font:13px/1.3 Inter,system-ui,sans-serif';

@@ -18,8 +18,7 @@ cfg: { base, vm, v, t, ky, fx, m2 },                              // cấu hình
 rows: Row[], sel, cleared, st: { [kỳ]: 'chua' | 'tk' | 'nt' | 'xong' }, docs: {},
 nop: { [kỳ]: { tk: bool, tkD: 'yyyy-mm-dd'|'', nt: bool, ntD: 'yyyy-mm-dd'|'' } }   // từ YC-7
 tkcp, tknop ('1121' | '1111'), nopTk: { [kỳ]: '1111' | '1121' }   // hạch toán (YC-16)
-driveM: { 'yyyy-mm': url }                                         // link thư mục hóa đơn từng tháng trên Drive (YC-21)
-drive, driveAcc                                                    // thư mục Google Drive của khách (YC-19), email Google được phân quyền (YC-20)
+drive, driveAcc, driveM                                            // Google Drive (YC-19..21), đã hủy ở YC-23: giữ dữ liệu cũ, không còn giao diện
 kps: { 'yyyy-mm': { d: 'yyyy-mm-dd', by: uid, note } }            // tháng không phát sinh (YC-18)
 lockLog: [], mlog: []                                              // nhật ký khóa kỳ, email (YC-12)
 ```

@@ -6,13 +6,12 @@ scrollTo(0,3000);await W(200);ok('menuStaysVisible',vis($('#bVbTop'))&&$('#mbar'
 ok('topOrder',[...$('.topnav').children].map(e=>e.id).slice(0,4).join(',')==='bPickTop,bFlowTop,menuHD,bVbTop');
 ok('noNoteInTongQuan',!$('[data-v="tong-quan"].note')&&!vis($('#flow')));
 $('#bFlowTop').click();await W(300);
-ok('flowShown',$('#ovRef').classList.contains('on')&&vis($('#flow'))&&!vis($('[data-otp="luu-y"]'))&&txt('#rTitle')==='Quy trình');
+ok('flowShown',$('#ovRef').classList.contains('on')&&vis($('#flowMap'))&&!vis($('#flow'))&&$$('#flowMap li').length===6&&!$('#otabs [data-ot="luu-y"]')&&txt('#rTitle')==='Quy trình');
 ok('flowSteps',$$('#flow li').map(li=>li.querySelector('b').textContent));
 ok('flowMst',/MST nộp thay/.test($$('#flow li')[0].innerText));
 ok('flowHan',/Hạn \d{2}\/\d{2}\/\d{4}|Đã nộp/.test($$('#flow li')[3].innerText));
 ok('flowKy',/Đang theo dõi|Chưa có kỳ/.test(txt('#flowKy')));
-$('#otabs [data-ot="luu-y"]').click();await W(200);
-ok('luuYTab',vis($('[data-otp="luu-y"]'))&&/13194/.test(txt('[data-otp="luu-y"]')));
+ok('luuYDuoiQuyTrinh',vis($('#luuY'))&&/Lưu ý khi kê khai thuế nhà thầu/.test(txt('#luuY'))&&/13194/.test(txt('#luuY')));
 $$('#flow [data-goflow]')[5].click();await W(300);
 ok('flowGo',!$('#ovRef').classList.contains('on')&&$('#ov').classList.contains('on')&&/Bộ hồ sơ/.test(txt('#gBody')));$('#gClose').click();await W(200);
 $('#bVbTop').click();await W(600);

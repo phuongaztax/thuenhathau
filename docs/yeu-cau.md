@@ -2,7 +2,55 @@
 
 Mục mới nhất ở trên cùng. Cập nhật bằng skill `/cap-nhat-docs`.
 
-## YC-21 · 2026-12-16 · Mở thư mục hóa đơn trên Google Drive theo tháng
+## YC-26 · 2026-12-17 · Gọn menu, KPI năm/kỳ, hạch toán ở Kê khai, tự đối chiếu, Quy trình 6 nút
+- **Yêu cầu:** nút đăng xuất cạnh tên quản trị, bỏ thanh tài khoản góc phải dưới; số điện thoại cạnh nút Quản trị; dòng nhắc sao lưu ngay dưới nút Xuất dữ liệu phần mềm; KPI bỏ số biên lai, hạn kỳ, cả năm ở trên có đường kẻ, kỳ đang xem ở dưới; tài khoản hạch toán chuyển từ Thiết lập ban đầu sang Kê khai & hạch toán (TK chi phí, tiền mặt/chuyển khoản); bỏ Tải bản in; tự đối chiếu và cảnh báo; Phân quyền thành nút riêng cạnh Quản trị, chỉ quản trị thấy; Quy trình chỉ 6 nút; Văn bản luật dùng link chính phủ, thêm nút dán tài liệu Google Drive; "Lưu ý khi dùng" đổi thành "Lưu ý khi kê khai thuế nhà thầu", đặt dưới Quy trình.
+- **Trạng thái:** Xong
+- **Phạm vi đã làm:**
+  - Thanh menu `#mbar`: nút `#bAccTop` 👥 Phân quyền (`data-adm`; bản web mở `/tai-khoan`, bản Claude mở màn `tai-khoan`), số điện thoại `a.tel`, ô `#whoAct` cạnh tên. `shim.js` đặt nút Đổi mật khẩu / Đăng xuất vào `#whoAct`, không còn thanh `#tntBar` góc dưới (chỉ dùng khi không có `#whoAct`).
+  - `#bkWarn` chuyển lên ngay dưới thanh doanh nghiệp (`.cobar`, nút Xuất dữ liệu phần mềm).
+  - `renderKpi`: mỗi thẻ: tên chỉ tiêu, `em.ky` "Cả năm yyyy" có đường kẻ dưới, rồi kỳ đang xem và số lớn; bỏ số biên lai, hạn kỳ.
+  - Bỏ fieldset Hạch toán ở Thiết lập ban đầu (dữ liệu `tkcp`, `tknop` giữ nguyên). Bảng Hạch toán gợi ý có ô TK chi phí (lưu `C.tkcp`, kiểm tra chỉ gồm số) và chọn Tiền mặt (1111) / Chuyển khoản (1121) theo kỳ (`nopTk`).
+  - Bỏ nút Tải bản in (`#bCopyDecl`). Thêm hộp `#autoChk` (`autoChk(o)`): biên lai đã thu thuế còn tick Tính, mã giao dịch trùng, ngoại tệ thiếu tỷ giá, số tiền ≤ 0, biên lai chưa có ngày, bảng kê HTKK lệch số liệu kỳ, thiếu MST nộp thay, PP trực tiếp, tháng chưa xác nhận không phát sinh, kỳ quá hạn chưa nộp đủ.
+  - Quy trình: chỉ còn 6 nút `#flowMap`; bấm một bước mở đúng màn hình (danh sách chi tiết `#flow` ẩn). Bỏ thẻ "Lưu ý khi dùng"; nội dung đặt dưới quy trình (`#luuY`) với tiêu đề "Lưu ý khi kê khai thuế nhà thầu"; hộp nhắc nhở dùng cùng tiêu đề.
+  - Văn bản luật: số hiệu mở link nguồn chính phủ (trường `gov`, chưa có thì tìm trên vbpl.vn / chinhphu.vn / gov.vn). Nút "📋 Dán tài liệu từ Google Drive" và "📋 Dán link Google Drive" trong form (đọc bộ nhớ tạm, chỉ nhận drive.google.com / docs.google.com, lưu ở trường `link`); danh sách hiện "📁 Tài liệu Google Drive".
+- **Chưa làm / giới hạn:** Văn bản mặc định chưa có link chính phủ trực tiếp (dùng link tìm kiếm). Chỉ lưu link Drive, không tải nội dung tài liệu. Kiểm thử đầu-cuối bản web (`web/test/e2e.mjs`) đã sửa theo nút mới nhưng chưa chạy lại.
+- **Tài liệu đã cập nhật:** docs/yeu-cau.md, scripts/CLAUDE.md, CLAUDE.md
+
+## YC-25 · 2026-12-17 · Bảng kê HTKK hiện đủ dòng, tờ khai thêm nút Lưu Excel
+- **Yêu cầu:** "vẫn có 3 dòng, tờ khai ngoài nút lưu PDF thêm nút lưu excel"
+- **Trạng thái:** Xong
+- **Phạm vi đã làm:**
+  - Nguyên nhân: trong mẫu HTKK, dòng thứ 4 của mục "I Nhà cung cấp nước ngoài" (dòng 28) bị ẩn (`hidden="true"`). Biên lai từ thứ 4 trở đi được chép từ dòng này nên cũng bị ẩn: file vẫn đủ dữ liệu nhưng Excel/HTKK chỉ hiện 3 dòng.
+  - `htkkSheet` + `htFix`: mọi dòng có dữ liệu bỏ ẩn (`hidden="false"`), định dạng ô theo dòng đầu của mục (dòng 27 trong mẫu thiếu định dạng cột K). Áp dụng cho cả 3 mục (ntnn, nccnn, cá nhân không cư trú). Bản .xls (BIFF) vốn không mang cờ ẩn.
+  - Nút **Lưu Excel** (`#bTkXls`, `tkXlsx`) cạnh Lưu PDF ở hộp Tờ khai: xuất tờ khai 01/NTNN của kỳ đang chọn ra .xlsx, gồm phần đầu [01]–[05], bảng phần I/II với 15 cột như HTKK, dòng Tổng cộng. Số liệu lấy từ `htkkData()`, cùng nguồn với bảng kê HTKK.
+- **Chưa làm / giới hạn:** File Lưu Excel là bản xem/lưu hồ sơ, không phải file nhập HTKK (file nhập vẫn là nút Xuất HTKK).
+- **Tài liệu đã cập nhật:** docs/yeu-cau.md, scripts/CLAUDE.md, CLAUDE.md
+
+## YC-24 · 2026-12-17 · Xuất Excel theo bộ lọc, đối chiếu số biên lai khi xuất HTKK
+- **Yêu cầu:** "kiểm tra lại chức năng xuất excel, xuất dữ liệu sau khi lọc tháng và loại biên lai, xuất bảng kê đưa vào HTKK đang bị lỗi xuất không đủ chứng từ"
+- **Trạng thái:** Xong
+- **Kết quả kiểm tra:**
+  - Thử với 47 biên lai của một tháng. Bảng kê HTKK (cả .xlsx lẫn .xls trong .zip) có đủ mọi biên lai đang tích "Tính" của kỳ. Không tìm thấy lỗi mất dòng khi chèn thêm dòng vào mẫu.
+  - Chỗ lệch nằm ở số đếm của ô lọc tháng: số này tính cả biên lai "Meta đã thu thuế" và biên lai đã bỏ tích. Hai loại này đúng nghiệp vụ là không đưa vào tờ khai. Biên lai chưa có ngày cũng không thuộc kỳ nào.
+  - Nút **Tải file Excel** và **Sao chép bảng kê** trước đây xuất toàn bộ biên lai, không theo bộ lọc.
+- **Phạm vi đã làm:**
+  - `visRows()`: Excel bảng kê và sao chép chỉ lấy các biên lai đang hiện theo bộ lọc tháng (`#fKy`) và loại biên lai (`#flt`), cuối có dòng "Tổng (biên lai tính vào tờ khai)". Tên file theo tháng đang lọc. Thông báo ghi số biên lai và bộ lọc. Sheet tờ khai và hạch toán lấy theo tháng đang lọc nếu tháng đó là một kỳ.
+  - Ô lọc tháng ghi tách: "Tháng 10/2026 (45 · 38 kê khai)".
+  - Màn Kê khai, dòng thông tin HTKK (`htRecon`): số biên lai vào bảng kê HTKK, số không đưa vào (Meta đã thu thuế / đã bỏ tích "Tính"), cảnh báo biên lai chưa có ngày, và ghi chú khi doanh nghiệp khai theo từng lần phát sinh.
+- **Chưa làm / giới hạn:** chưa thử nhập trực tiếp vào phần mềm HTKK. Nếu HTKK vẫn báo thiếu dòng, cần gửi file đã xuất và ảnh màn hình HTKK để kiểm tra.
+- **Tài liệu đã cập nhật:** docs/yeu-cau.md, scripts/CLAUDE.md
+
+## YC-23 · 2026-12-17 · Hủy chức năng Google Drive, giữ kéo thả
+- **Yêu cầu:** "hủy chức năng google drive, giữa lại phương án kéo thả hóa đơn hoặc file excel"
+- **Trạng thái:** Xong
+- **Phạm vi đã làm:**
+  - Bỏ hết giao diện Google Drive: nút **📁 Google Drive** (YC-19), ô đường dẫn Drive và email phân quyền ở Thiết lập ban đầu (YC-19, YC-20), thanh **Hóa đơn trên Google Drive** theo tháng (YC-21).
+  - Bỏ chức năng lấy hóa đơn từ Drive (YC-22). Phần này đang làm dở, chưa đưa lên máy chủ: chưa có mục YC riêng, máy chủ (CSP, `GOOGLE_CLIENT_ID`) giữ nguyên như cũ. Bản lưu nằm ở `backups/…i-yc22.html`.
+  - Giữ nguyên cách nhập: kéo thả biên lai PDF, file CSV/Excel, hoặc **Chọn cả thư mục**.
+  - Dữ liệu đã nhập (`drive`, `driveAcc`, `driveM`) vẫn giữ trong hồ sơ công ty, chỉ không hiển thị, không bị xóa.
+- **Tài liệu đã cập nhật:** docs/yeu-cau.md, docs/cau-truc-du-lieu.md, CLAUDE.md, scripts/CLAUDE.md
+
+## YC-21 · 2026-12-16 · Mở thư mục hóa đơn trên Google Drive theo tháng (đã hủy ở YC-23)
 - **Yêu cầu:** "khách chia sẻ 1 thư mục như vậy [thư mục năm, bên trong là các thư mục con 'Hoá đơn thuế T1/2026' … 'T12/2026'], cần thiết lập để gọi thư mục hóa đơn của tháng đó ra kê khai"
 - **Trạng thái:** Xong (mở thư mục). Tự đọc hóa đơn từ Drive vào phần mềm: chưa làm.
 - **Phạm vi đã làm:**
@@ -12,7 +60,7 @@ Mục mới nhất ở trên cùng. Cập nhật bằng skill `/cap-nhat-docs`.
 - **Chưa làm / giới hạn:** phần mềm chưa tự tải hóa đơn từ Drive. Người dùng tải về rồi kéo thả vào phần mềm. Muốn tự đọc thì cần Google Drive API (tài khoản Google Cloud, OAuth).
 - **Tài liệu đã cập nhật:** docs/yeu-cau.md, docs/cau-truc-du-lieu.md, scripts/CLAUDE.md, CLAUDE.md
 
-## YC-20 · 2026-12-16 · Email Google phân quyền thư mục Drive của từng khách
+## YC-20 · 2026-12-16 · Email Google phân quyền thư mục Drive của từng khách (đã hủy ở YC-23)
 - **Yêu cầu:** "mỗi khách sẽ có 1 google drive khác nhau, nếu cần email phân quyền, bổ sung email phân quyền trong mục thiết lập ban đầu, màn hình chọn công ty làm việc ko cần gắn nút google drive"
 - **Trạng thái:** Xong
 - **Phạm vi đã làm:**
@@ -22,7 +70,7 @@ Mục mới nhất ở trên cùng. Cập nhật bằng skill `/cap-nhat-docs`.
 - **Chưa làm / giới hạn:** phần mềm không tự chia sẻ thư mục; khách phải chia sẻ cho email này. Nếu trình duyệt chưa đăng nhập email đó, Google yêu cầu đăng nhập.
 - **Tài liệu đã cập nhật:** docs/yeu-cau.md, docs/cau-truc-du-lieu.md, scripts/CLAUDE.md
 
-## YC-19 · 2026-12-16 · Google Drive theo MST, đồng bộ bàn làm việc, đầu trang, cuộn bảng kê, Excel hạch toán
+## YC-19 · 2026-12-16 · Google Drive theo MST (phần Drive đã hủy ở YC-23), đồng bộ bàn làm việc, đầu trang, cuộn bảng kê, Excel hạch toán
 - **Yêu cầu:** "tạo đường dẫn đến google của từng khách hàng (mst), kiểm tra lại thông tin bàn làm việc khách hàng phải đồng nhất thông tin, hiện nay thông tin không đồng nhất, bỏ web dichvuketoannhanh.com, phần nội dung thả biên lai ... có khoảng trống phía bên phải cần bố trí lại cho đẹp, tạo thanh trượt dọc trong bảng kê chứng từ thanh toán, phần gợi ý hạch toán cho xuất excel"
 - **Trạng thái:** Xong
 - **Phạm vi đã làm:**
