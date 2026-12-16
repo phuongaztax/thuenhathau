@@ -1324,7 +1324,7 @@ async function boot(){try{USER=await window.claude?.use?.('user')}catch(e){USER=
  await loadSnaps();autoSnaps();
  if(ROLE==='staff'&&!vis().length){ROLE='none';document.body.dataset.role=ROLE;renderWho();$('#gateMsg').textContent='Bạn là nhân viên nhưng chưa được giao khách hàng nào. Liên hệ quản trị viên để được phân công.';$('#bReq').closest('.box').hidden=true;render();setView('',false);return}
  if(ROLE==='staff'&&!vis().includes(C)){C=vis()[0];renderCfg();render()}
- if(ROLE==='admin')loadReq();
+ if(ROLE==='admin'){loadReq();fillReports()}
  setView(startView(),false)}
 document.body.dataset.role='admin';
 
@@ -1334,6 +1334,8 @@ function repCo(c){const g=groups(c).filter(o=>o.k);
   per:g.map(o=>({k:o.k,n:o.n,A:o.A,dtG:o.dtG,V:o.V,dtT:o.dtT,T:o.T,st:stOf(c,o.k),nop:nopTxt(c,o.k),docs:docCount(c,o.k),lk:(c.lock&&c.lock[o.k]&&c.lock[o.k].st==='khoa')?1:0}))}}
 async function pubReport(uid){const m=MEM[uid];if(!m||m.role!=='kh')return;
  await CDB.doc('reports/'+uid).set({upd:Date.now(),cos:(m.cos||[]).map(id=>DB.companies.find(c=>c.id===id)).filter(c=>c&&!isDemo(c)).map(repCo)})}
+/* tài khoản khách hàng chưa có báo cáo (vd tạo hàng loạt bằng scripts/tao-tk-khach.mjs): quản trị mở phần mềm thì đăng */
+async function fillReports(){if(!CDB)return;for(const[uid,m]of Object.entries(MEM))if(m.role==='kh'){try{const r=await CDB.doc('reports/'+uid).get();if(!r.exists)await pubReport(uid)}catch(e){}}}
 async function pubReports(cids){if(!CDB||!(ROLE==='admin'||ROLE==='staff'))return;
  for(const[uid,m]of Object.entries(MEM))if(m.role==='kh'&&(!cids||(m.cos||[]).some(id=>cids.has(id))))await pubReport(uid)}
 function renderReport(){const body=$('#bcBody');if(!body)return;$('#bcLuu').innerHTML=`<h3 style="margin:0">Chứng từ gốc Quý công ty cần lưu giữ</h3><ol class="khdoc">${KHDOC.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol><p class="muted" style="margin:8px 0 0">${KHLUU} Trách nhiệm lưu giữ bản gốc thuộc về doanh nghiệp.</p>`;let data,meta;

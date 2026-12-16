@@ -11,3 +11,4 @@
 - 20261215-1625: trước YC-11 (logo FCT, thanh menu cố định)
 - 20261215-1904: trước YC-12 (màn hình quản trị, duyệt, gửi mail, khóa kỳ, tệp văn bản)
 - 20261215-2102 · trước YC-13 (header gọn, lọc tháng, KPI kỳ gần nhất/năm, email 1 kỳ, sơ đồ quy trình)
+- 20261216-1205 · trước YC-14 (tự đăng báo cáo cho tài khoản khách hàng chưa có)

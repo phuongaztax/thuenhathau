@@ -18,7 +18,7 @@ fs.cpSync(path.join(W, 'public'), path.join(OUT, 'public'), { recursive: true })
 fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
 fs.copyFileSync(path.join(W, 'data', 'app.html'), path.join(OUT, 'data', 'app.html'));
 fs.mkdirSync(path.join(OUT, 'scripts'), { recursive: true });
-for (const f of ['tao-quan-tri.mjs', 'nhap-du-lieu.mjs']) fs.copyFileSync(path.join(W, 'scripts', f), path.join(OUT, 'scripts', f));
+for (const f of ['tao-quan-tri.mjs', 'nhap-du-lieu.mjs', 'tao-tk-khach.mjs']) fs.copyFileSync(path.join(W, 'scripts', f), path.join(OUT, 'scripts', f));
 fs.mkdirSync(path.join(OUT, 'lib'), { recursive: true });
 for (const f of ['db.mjs', 'auth.mjs']) fs.copyFileSync(path.join(W, 'lib', f), path.join(OUT, 'lib', f));
 // thư viện CSDL nạp động: bảo đảm có trong gói

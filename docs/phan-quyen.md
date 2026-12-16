@@ -93,3 +93,8 @@ Ràng buộc máy chủ (đã gặp khi khai báo): mức `read` không được
 
 - Khác bản Claude: nhân viên **không** đọc được dữ liệu khách hàng không được giao, kể cả qua công cụ dev của trình duyệt.
 - Trên cùng trình duyệt, đổi tài khoản thì `shim.js` cất dữ liệu `localStorage` của người trước (khóa `tnt-srv-keep-{uid}`) và trả lại khi họ đăng nhập lại. Bản chụp IndexedDB trên máy vẫn dùng chung trình duyệt: mỗi nhân viên nên dùng trình duyệt hoặc hồ sơ trình duyệt riêng.
+
+
+## Tài khoản khách hàng theo MST (YC-14)
+
+`web/scripts/tao-tk-khach.mjs` tạo tài khoản vai trò `kh` cho từng doanh nghiệp: tên đăng nhập = MST, mật khẩu `report@` + MST, chỉ đọc `reports/{uid}` của mình. Mật khẩu đoán được từ MST (công khai) – giới hạn đã được người dùng chấp nhận; nên cho khách đổi mật khẩu.

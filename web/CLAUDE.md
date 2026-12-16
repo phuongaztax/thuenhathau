@@ -14,6 +14,7 @@ Next.js 16 (App Router, JS thuần). Đăng nhập, tài khoản và API kho d�
 | `lib/store.mjs`, `lib/auth.mjs` | **bản sao giống hệt** `server/src/` – `node scripts/kiem-tra.mjs` báo lỗi nếu khác |
 | `scripts/chep-ung-dung.mjs` | chép file HTML gốc → `data/app.html` (chạy tự động trước dev/build) |
 | `scripts/dong-goi.mjs` | đóng gói `.next/standalone` → `goi-cpanel/` + `goi-cpanel.zip` để tải lên hosting |
+| `scripts/tao-tk-khach.mjs` | tạo tài khoản khách hàng (kh) cho mọi doanh nghiệp: tên = MST, mật khẩu `report@`+MST (VPS: `docker exec fct-web node scripts/tao-tk-khach.mjs`) |
 | `scripts/tao-quan-tri.mjs`, `scripts/nhap-du-lieu.mjs` | tạo chủ sở hữu / nhập file sao lưu (chạy được trong gói trên hosting) |
 | `test/api.test.mjs` | 17 kiểm thử API trên gói đã build (PostgreSQL hoặc MySQL) |
 | `test/e2e.mjs` | đầu-cuối trên Edge, so số thuế với bản Claude (chỉ PostgreSQL) |

@@ -2,6 +2,20 @@
 
 Mục mới nhất ở trên cùng. Cập nhật bằng skill `/cap-nhat-docs`.
 
+## YC-14 · 2026-12-16 · Tài khoản xem báo cáo cho khách hàng theo MST
+- **Yêu cầu:** "tạo tài khoản xem cho khách đăng nhập là mã số thuế công ty (pass : report@ + mã số thuế)"
+- **Trạng thái:** Xong (bản web VPS)
+- **Phạm vi đã làm:**
+  - `web/scripts/tao-tk-khach.mjs`: mỗi doanh nghiệp có MST hợp lệ (10 số hoặc 10-3) → tài khoản vai trò `kh`, tên đăng nhập = MST, mật khẩu `report@` + MST, `members/{uid}.cos=[id doanh nghiệp]`. Chạy lại an toàn: tài khoản đã có giữ nguyên mật khẩu (trừ `--dat-lai`), chỉ bổ sung quyền. `--bat-doi-mat-khau`: bắt đổi ở lần đầu. Bỏ qua chủ sở hữu, người đang có vai trò khác, doanh nghiệp đã xóa / chưa có MST.
+  - Ứng dụng: `fillReports()` – quản trị mở phần mềm thì đăng báo cáo `reports/{uid}` cho khách hàng chưa có báo cáo (tài khoản tạo bằng script chưa có báo cáo).
+  - Đã chạy trên VPS 2026-12-16: tạo 2 tài khoản (2 doanh nghiệp). Sao lưu CSDL trước khi chạy: `/opt/thuenhathau/backups/truoc-tk-khach_*.dump`.
+- **Chưa làm / giới hạn:**
+  - Mật khẩu đoán được từ MST (MST là thông tin công khai): ai biết MST đều xem được báo cáo. Người dùng chọn cách này; nên bật `--bat-doi-mat-khau` hoặc cho khách tự đổi ở `/doi-mat-khau`.
+  - Doanh nghiệp thêm sau: chạy lại `docker exec fct-web node scripts/tao-tk-khach.mjs` trên VPS (chưa tự động khi thêm doanh nghiệp).
+  - Khách chỉ thấy báo cáo sau khi quản trị mở phần mềm ít nhất một lần.
+- **Kiểm thử:** CSDL thử: tạo/chạy lại/bỏ qua đúng; đăng nhập MST → vai trò kh, không xem được danh sách doanh nghiệp, không đọc báo cáo người khác. t2, t4, t6 không lỗi JS. Đăng nhập thật trên https://fct.ketoan.net.vn đạt.
+- **Tài liệu đã cập nhật:** `docs/yeu-cau.md`, `docs/phan-quyen.md`, `web/CLAUDE.md`
+
 ## YC-13 · 2026-12-15 · Thanh tab gọn, lọc bảng kê theo tháng, KPI theo kỳ + cả năm, email một kỳ, chứng từ khách hàng lưu giữ, sơ đồ quy trình, Next.js
 - **Yêu cầu:** "phần thông tin công ty không cần thiết hiện ra ở đây, mục chứng từ thanh toán khi lọc từng tháng vẫn hiện hết không đúng tháng cần tìm, số liệu thể hiện kỳ gần nhất ví dụ tháng 11 và số liệu tổng của năm, phần gửi mail cho khách hàng, cho phép gửi 1 kỳ, nhắc nhở khách hàng có trách nhiệm lưu giữ chứng từ gốc (làm danh sách chứng từ khách hàng cần lưu trữ), phần quy trình có thể vẽ thành sơ đồ không (chốt 6 bước), triển khai làm giao diện web bằng nextjs hoàn chỉnh, đưa github, domain và host đang ở inet: fct.ketoan.net.vn"
 - **Trạng thái:** Xong phần HTML; Next.js xong bước 1 (vỏ Next), đã đưa GitHub, đã chạy trên VPS
