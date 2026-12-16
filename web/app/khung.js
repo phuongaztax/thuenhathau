@@ -2,7 +2,7 @@
 export function Brand({ title, sub }) {
   return (
     <div className="brand">
-      <img className="logo-img" src="/logo.png" alt="FCT · ketoan.net.vn" width="161" height="80" />
+      <img className="logo-img" src="/logo.png" alt="FCT · ketoan.net.vn" width="236" height="80" />
       <div><h1 style={{ fontSize: 22, margin: 0 }}>{title}</h1><small>{sub || 'Phần mềm hỗ trợ khai thuế nhà thầu'}</small></div>
     </div>
   );

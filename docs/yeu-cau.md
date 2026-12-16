@@ -2,6 +2,60 @@
 
 Mục mới nhất ở trên cùng. Cập nhật bằng skill `/cap-nhat-docs`.
 
+## YC-21 · 2026-12-16 · Mở thư mục hóa đơn trên Google Drive theo tháng
+- **Yêu cầu:** "khách chia sẻ 1 thư mục như vậy [thư mục năm, bên trong là các thư mục con 'Hoá đơn thuế T1/2026' … 'T12/2026'], cần thiết lập để gọi thư mục hóa đơn của tháng đó ra kê khai"
+- **Trạng thái:** Xong (mở thư mục). Tự đọc hóa đơn từ Drive vào phần mềm: chưa làm.
+- **Phạm vi đã làm:**
+  - Dưới ô thả biên lai có thanh **📁 Hóa đơn trên Google Drive** (`#dmBar`, `renderDm`), gồm chọn tháng (mặc định tháng trước, danh sách "Tháng mm/yyyy"), nút **Mở thư mục mm/yyyy**, ô dán link và nút **Lưu link**.
+  - Link từng tháng lưu ở `co.driveM['yyyy-mm']`. Tháng đã gán thì nút mở thẳng thư mục tháng. Tháng chưa gán thì mở thư mục chung `co.drive` để người dùng vào thư mục tháng và sao chép link. Nếu có `driveAcc` thì thêm `authuser`.
+  - Gán theo link, không dựa vào tên thư mục, nên khách đặt tên không thống nhất (T7 / T07) vẫn dùng được.
+- **Chưa làm / giới hạn:** phần mềm chưa tự tải hóa đơn từ Drive. Người dùng tải về rồi kéo thả vào phần mềm. Muốn tự đọc thì cần Google Drive API (tài khoản Google Cloud, OAuth).
+- **Tài liệu đã cập nhật:** docs/yeu-cau.md, docs/cau-truc-du-lieu.md, scripts/CLAUDE.md, CLAUDE.md
+
+## YC-20 · 2026-12-16 · Email Google phân quyền thư mục Drive của từng khách
+- **Yêu cầu:** "mỗi khách sẽ có 1 google drive khác nhau, nếu cần email phân quyền, bổ sung email phân quyền trong mục thiết lập ban đầu, màn hình chọn công ty làm việc ko cần gắn nút google drive"
+- **Trạng thái:** Xong
+- **Phạm vi đã làm:**
+  - Trường `driveAcc` (email Google được khách chia sẻ thư mục) ở Thiết lập ban đầu, ngay dưới đường dẫn Drive, có kiểm tra định dạng email.
+  - Nút **📁 Google Drive** thêm `authuser=<email>` vào đường dẫn, để Google mở bằng đúng tài khoản đó thay vì tài khoản mặc định trên máy.
+  - Màn chọn công ty (`body.pick`) không hiện nút Google Drive.
+- **Chưa làm / giới hạn:** phần mềm không tự chia sẻ thư mục; khách phải chia sẻ cho email này. Nếu trình duyệt chưa đăng nhập email đó, Google yêu cầu đăng nhập.
+- **Tài liệu đã cập nhật:** docs/yeu-cau.md, docs/cau-truc-du-lieu.md, scripts/CLAUDE.md
+
+## YC-19 · 2026-12-16 · Google Drive theo MST, đồng bộ bàn làm việc, đầu trang, cuộn bảng kê, Excel hạch toán
+- **Yêu cầu:** "tạo đường dẫn đến google của từng khách hàng (mst), kiểm tra lại thông tin bàn làm việc khách hàng phải đồng nhất thông tin, hiện nay thông tin không đồng nhất, bỏ web dichvuketoannhanh.com, phần nội dung thả biên lai ... có khoảng trống phía bên phải cần bố trí lại cho đẹp, tạo thanh trượt dọc trong bảng kê chứng từ thanh toán, phần gợi ý hạch toán cho xuất excel"
+- **Trạng thái:** Xong
+- **Phạm vi đã làm:**
+  - Trường `drive` (đường dẫn thư mục Google Drive của khách) ở Thiết lập ban đầu, chỉ nhận `https://drive.google.com/…` hoặc `https://docs.google.com/…`. Nút **📁 Google Drive** trên thanh doanh nghiệp đang khai (`openDrive`/`driveUrl`): có đường dẫn thì mở thư mục, chưa có thì mở trang tìm kiếm Drive theo MST.
+  - Bàn làm việc đồng nhất. Trước đây form Thiết lập ban đầu chỉ nạp công ty một lần lúc mở app, nên có thể hiện một công ty khác với công ty đang khai. Nay `pfSync()` trong `render()` luôn nạp công ty đang khai. Bấm **Sửa** một công ty khác trong danh sách hồ sơ thì bàn làm việc cũng chuyển sang công ty đó.
+  - Đầu trang bỏ dichvuketoannhanh.com, chỉ giữ số điện thoại. Đoạn mô tả nằm trong cột chữ cạnh logo, trải hết bề ngang.
+  - Bảng kê chứng từ thanh toán có thanh cuộn dọc (`#rowsWrap.vscroll`, cao tối đa 68% màn hình), dòng tiêu đề cố định khi cuộn.
+  - Hạch toán gợi ý: tách thành hàm `jeOf(o)`. Có nút **⬇ Excel kỳ này** / **⬇ Excel tất cả các kỳ** (`jeXlsx`), các cột Kỳ, Hạn nộp, STT, Diễn giải, TK Nợ, TK Có, Số tiền. File Excel tổng ("Tải file Excel") có thêm sheet "Hach toan ky chon".
+- **Chưa làm / giới hạn:** máy chủ chưa tự đọc biên lai từ Drive (xem đề xuất tự động hóa); nút Drive chỉ mở trang trên trình duyệt.
+- **Tài liệu đã cập nhật:** docs/yeu-cau.md, docs/cau-truc-du-lieu.md, CLAUDE.md, scripts/CLAUDE.md
+
+## YC-18 · 2026-12-16 · Ghi nhận tháng không phát sinh nghĩa vụ thuế nhà thầu
+- **Yêu cầu:** "có tạo thêm 1 ghi chú ko phát sinh nghĩa vụ (để phân biệt với việc quên không thực hiện hay không)"
+- **Trạng thái:** Xong
+- **Phạm vi đã làm:**
+  - Tổng quan có hộp **Tháng không có biên lai** (`#kps`, `renderKps`, `gapMonths`). Hộp liệt kê các tháng không có biên lai nào được tính, từ tháng đầu tiên có biên lai (hoặc đã xác nhận) đến tháng trước tháng hiện tại.
+  - Mỗi tháng có trạng thái "Chưa xác nhận", hoặc "Không phát sinh" kèm ngày xác nhận và ô ghi chú. Nút **Không phát sinh** dùng để ghi nhận; **Bỏ xác nhận** phải bấm hai lần và có bản chụp trước (`guard`).
+  - Tháng đã xác nhận không phát sinh mà sau đó lại có biên lai thì hiện cảnh báo mâu thuẫn.
+  - Nhắc nhở khi vào công ty (`coAlerts`) liệt kê tối đa 6 tháng chưa có biên lai và chưa xác nhận.
+  - Sửa lỗi có từ trước: khi nạp từ kho mây hoặc khôi phục, `newCo` làm rơi các trường `lockLog`, `mlog`, `nopTk`. Nay các trường này (và `kps`) được giữ lại.
+- **Chưa làm / giới hạn:** báo cáo và email gửi khách hàng chưa liệt kê các tháng không phát sinh.
+- **Tài liệu đã cập nhật:** docs/yeu-cau.md, docs/cau-truc-du-lieu.md, docs/nghiep-vu-thue-nha-thau.md, CLAUDE.md, scripts/CLAUDE.md
+
+## YC-17 · 2026-12-16 · Một bộ lọc thời gian, bỏ nhóm Quản lý khách hàng ở Thiết lập ban đầu, logo mới
+- **Yêu cầu:** "có 2 bộ lọc về thời gian, sửa 1 bộ lọc, bỏ phần quản lý khách hàng trong thiết lập ban đầu (trùng), đổi logo"
+- **Trạng thái:** Xong
+- **Phạm vi đã làm:**
+  - Bảng kê chứng từ thanh toán chỉ còn bộ lọc tháng `#fKy`; bỏ ô chọn tháng cần xóa `#delMonth`. Nút xóa đổi theo tháng đang lọc ("Xóa dữ liệu tháng mm/yyyy"), bị tắt khi đang xem tất cả các tháng; vẫn bấm hai lần và chụp bản sao lưu trước khi xóa.
+  - Thiết lập ban đầu ẩn nhóm "Quản lý khách hàng" (loại hình, gói, hạn sử dụng, nhóm). Các trường vẫn nằm ẩn trong form nên khi lưu dữ liệu cũ không bị xóa.
+  - Logo FCT · ketoan.net.vn mới ở đầu trang ứng dụng và ở các trang đăng nhập / tài khoản của bản web (`web/public/logo.png`).
+- **Chưa làm / giới hạn:** chưa đổi biểu tượng tab trình duyệt (favicon).
+- **Tài liệu đã cập nhật:** docs/yeu-cau.md, scripts/CLAUDE.md
+
 ## YC-16 · 2026-12-16 · Hạch toán nộp thuế tiền mặt/tiền gửi, TK chi phí, bỏ cột Hồ sơ
 - **Yêu cầu:** "thêm hạch toán nộp thuế bằng tiền mặt hoặc tiền gửi ngân hàng (có thể tick chọn để định khoản đúng), để hạch toán được chuẩn, phần thiết lập ban đầu cho chọn tài khoản chi phí hạch toán, bảng tổng hợp khai theo kỳ xóa cột hồ sơ hiện nhắc nhở khách hàng thôi ko phải trách nhiệm của app với theo dõi"
 - **Trạng thái:** Xong

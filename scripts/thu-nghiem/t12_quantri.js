@@ -23,7 +23,7 @@ const rid=lr[0].dataset.id,amt=()=>$(`#rows tr[data-id="${rid}"] input[data-f="a
 ok('editBlocked',amt().value===a0&&amt().disabled&&/không sửa được/.test(toastT()));
 const fr=$$('#rows tr[data-id]:not(.lk)').find(tr=>tr.querySelector('input[data-f="date"]').value);
 if(fr){const fid=fr.dataset.id,di=fr.querySelector('input[data-f="date"]'),d0=di.value;di.value=d0r;di.dispatchEvent(new Event('change',{bubbles:true}));await W(300);ok('moveIntoBlocked',$(`#rows tr[data-id="${fid}"] input[data-f="date"]`).value===d0)}else ok('moveIntoBlocked','n/a');
-const nr=()=>$$('#rows tr[data-id]').length,n0=nr();$('#delMonth').value=K.slice(0,7);$('#bDelMonth').click();await W(100);$('#bDelMonth').click();await W(800);ok('delMonthBlocked',nr()===n0);
+$('#fKy').value=K.slice(0,7);$('#fKy').dispatchEvent(new Event('change'));await W(200);const nr=()=>$$('#rows tr[data-id]').length,n0=nr();$('#bDelMonth').click();await W(100);$('#bDelMonth').click();await W(800);ok('delMonthBlocked',nr()===n0);
 const v0=$('#cV').value;$('#cV').value='8';$('#cV').dispatchEvent(new Event('change',{bubbles:true}));await W(300);ok('cfgBlocked',$('#cV').value===v0&&/không đổi cách tính/.test(toastT()));
 location.hash='tong-quan';await W(400);
 ok('statusDisabled',[...row0().querySelectorAll('.stx input')].every(i=>i.disabled));

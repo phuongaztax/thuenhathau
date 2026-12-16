@@ -1,7 +1,7 @@
 await W(4000);
 $('#coSel').value='c2';$('#coSel').dispatchEvent(new Event('change'));await W(300);
 location.hash='bien-lai';await W(300);
-$('#delMonth').value='2026-11';let b=$('#bDelMonth');b.click();await W(100);$('#bDelMonth').click();await W(3500);
+$('#fKy').value='2026-11';$('#fKy').dispatchEvent(new Event('change'));await W(200);let b=$('#bDelMonth');b.click();await W(100);$('#bDelMonth').click();await W(3500);
 ok('1_monthDeleted',!S['companies/c2/rows/2026-11']&&!!S['companies/c2/rows/2026-12']);
 const sm=snaps().find(x=>/Trước khi xóa biên lai/.test(x.reason));ok('1_snapBeforeMonthDelete_rows',sm&&sm.n);
 $('#bClear').click();await W(100);$('#bClear').click();await W(3500);

@@ -67,3 +67,8 @@ Thời hạn lưu: tối thiểu 10 năm, căn cứ Luật Kế toán 88/2015/QH
 ## Nhật ký thay đổi chính sách
 
 - 2026-12-15: tạo tài liệu từ mã hiện có.
+
+## Tháng không phát sinh nghĩa vụ (YC-18)
+- Tháng không thanh toán cho nhà thầu nước ngoài (Meta) thì không phát sinh thuế nhà thầu do bên Việt Nam khấu trừ, nộp thay. Tháng đó không phải nộp tờ khai 01/NTNN (không có tờ khai "không phát sinh") và không phải nộp thuế. MST nộp thay giữ nguyên. Căn cứ: Nghị định 126/2020/NĐ-CP, Điều 8 (khai theo tháng hoặc theo từng lần phát sinh); Thông tư 80/2021/TT-BTC. [cần xác minh: chưa đối chiếu nguyên văn điều khoản]
+- Tháng được xác định theo **ngày thanh toán** (ngày Meta trừ tiền), không theo thời gian chạy quảng cáo.
+- Phần mềm: tháng không có biên lai thì không có kỳ khai. Người dùng xác nhận "Không phát sinh" để phân biệt với trường hợp quên nhập biên lai.

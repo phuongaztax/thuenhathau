@@ -18,7 +18,13 @@ cfg: { base, vm, v, t, ky, fx, m2 },                              // cấu hình
 rows: Row[], sel, cleared, st: { [kỳ]: 'chua' | 'tk' | 'nt' | 'xong' }, docs: {},
 nop: { [kỳ]: { tk: bool, tkD: 'yyyy-mm-dd'|'', nt: bool, ntD: 'yyyy-mm-dd'|'' } }   // từ YC-7
 tkcp, tknop ('1121' | '1111'), nopTk: { [kỳ]: '1111' | '1121' }   // hạch toán (YC-16)
+driveM: { 'yyyy-mm': url }                                         // link thư mục hóa đơn từng tháng trên Drive (YC-21)
+drive, driveAcc                                                    // thư mục Google Drive của khách (YC-19), email Google được phân quyền (YC-20)
+kps: { 'yyyy-mm': { d: 'yyyy-mm-dd', by: uid, note } }            // tháng không phát sinh (YC-18)
+lockLog: [], mlog: []                                              // nhật ký khóa kỳ, email (YC-12)
 ```
+
+**Tháng không phát sinh (YC-18):** `kps[tháng]` ghi nhận tháng không có thanh toán cho Meta, tức không phát sinh nghĩa vụ thuế nhà thầu. Bản ghi có ngày xác nhận `d`, người xác nhận `by` và ghi chú. Tháng không có biên lai mà chưa có `kps` thì hiện "Chưa xác nhận". Từ YC-18, `newCo` giữ lại `lockLog`, `mlog`, `nopTk`, `kps` khi nạp từ kho mây hoặc khôi phục; trước đó các trường này bị mất sau khi tải lại.
 
 **Hạch toán (YC-16):** `tkcp` = tài khoản chi phí quảng cáo (trống → 6418/6428); `tknop` = nộp thuế mặc định bằng tiền gửi 1121 hoặc tiền mặt 1111 (trống → 1121); `nopTk[kỳ]` = lựa chọn riêng từng kỳ ở bảng Hạch toán gợi ý (kỳ đã khóa / chờ duyệt không đổi được). Doanh nghiệp cũ không có các trường này thì dùng giá trị mặc định, không cần chuyển đổi dữ liệu. `docs` (đánh dấu hồ sơ lưu từng kỳ) từ YC-16 không còn giao diện nhập nhưng vẫn giữ nguyên dữ liệu cũ.
 

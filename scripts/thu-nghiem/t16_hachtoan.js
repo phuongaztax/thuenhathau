@@ -40,3 +40,4 @@ ok('ppTrucTiep',!r2.some(r=>r[2]==='1331')&&r2.some(r=>/PP trực tiếp/.test(r
 location.hash='ho-so';await W(400);$('#pfList [data-pfedit="'+cid+'"]')?.click();await W(300);
 $('#pf').elements.pp.value='kt';$('#pfSave').click();await W(800);
 location.hash='to-khai';await W(500);ok('ppKhauTru',hach().some(r=>r[2]==='1331'));
+location.hash='ho-so';await W(300);ok('khongQlKh',!vis($('#pf').elements.loaiHinh)&&!$$('#pf legend').some(l=>vis(l)&&/Quản lý khách hàng/.test(l.textContent)));ok('motBoLocTg',!$('#delMonth'));

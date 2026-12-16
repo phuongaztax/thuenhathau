@@ -14,9 +14,9 @@ location.hash='bien-lai';await W(500);
 const fk=$('#fKy'),all=$$('#rows tbody tr[data-id]').length;ok('fKyOptions',fk.options.length>1);
 const m=fk.options[1].value;fk.value=m;fk.dispatchEvent(new Event('change'));await W(200);
 const dates=$$('#rows tbody tr[data-id] input[data-f="date"]').map(i=>i.value);
-ok('filterMonth',dates.length>0&&dates.length<=all&&dates.every(d=>d.startsWith(m))&&$('#delMonth').value===m);
-const dm=$('#delMonth');if(dm.options.length>1){dm.value=dm.options[1].value;dm.dispatchEvent(new Event('change'));await W(200);ok('delMonthSyncs',$('#fKy').value===dm.options[1].value&&$$('#rows tbody tr[data-id] input[data-f="date"]').every(i=>i.value.startsWith(dm.options[1].value)))}else ok('delMonthSyncs','n/a');
-fk.value='';fk.dispatchEvent(new Event('change'));await W(200);ok('filterAll',$$('#rows tbody tr[data-id]').length===all);
+ok('filterMonth',dates.length>0&&dates.length<=all&&dates.every(d=>d.startsWith(m))&&!$('#delMonth')&&!$('#bDelMonth').disabled&&$('#bDelMonth').textContent.includes(m.slice(5)+'/'+m.slice(0,4)));
+ok('delMonthSyncs','mot-bo-loc');
+fk.value='';fk.dispatchEvent(new Event('change'));await W(200);ok('filterAll',$$('#rows tbody tr[data-id]').length===all&&$('#bDelMonth').disabled);
 /* email một kỳ */
 location.hash='tong-quan';await W(400);
 const mb=$('#sum [data-mailk]');ok('mailBtn',!!mb);

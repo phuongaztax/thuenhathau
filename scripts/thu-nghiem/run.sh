@@ -30,3 +30,9 @@ go gon "$APP" demo t15_gon.js u_admin
 go gon_staff "$APP" demo t15_gon.js u_staff
 go hachtoan "$APP" demo t16_hachtoan.js u_admin
 go hachtoan_staff "$APP" demo t16_hachtoan.js u_staff
+go kps "$APP" demo t18_kps.js u_admin
+go kps_staff "$APP" demo t18_kps.js u_staff
+go drive "$APP" demo t19_drive.js u_admin
+go drive_staff "$APP" demo t19_drive.js u_staff
+go drivethang "$APP" demo t21_drivethang.js u_admin
+go drivethang_staff "$APP" demo t21_drivethang.js u_staff
